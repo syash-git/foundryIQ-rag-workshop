@@ -17,7 +17,7 @@ from azure.search.documents.knowledgebases.models import (
 )
 
 search_endpoint = os.environ["AZURE_SEARCH_ENDPOINT"]
-blob_connection_string = os.environ["AZURE_STORAGE_CONNECTION_STRING"]
+storage_resource_id = os.environ["AZURE_STORAGE_RESOURCE_ID"]
 blob_container_name = os.environ["AZURE_STORAGE_CONTAINER_NAME"]
 openai_endpoint = os.environ["AZURE_OPENAI_ENDPOINT"]
 chat_deployment = os.environ["AZURE_OPENAI_CHAT_DEPLOYMENT"]
@@ -41,7 +41,7 @@ knowledge_source = AzureBlobKnowledgeSource(
     name=knowledge_source_name,
     description = knowledge_source_description,
     azure_blob_parameters = AzureBlobKnowledgeSourceParameters(
-        connection_string=blob_connection_string,
+        connection_string=f"ResourceId={storage_resource_id.rstrip('/')}/;",
         container_name=blob_container_name,
         ingestion_parameters = KnowledgeSourceIngestionParameters(
             embedding_model = KnowledgeSourceAzureOpenAIVectorizer(

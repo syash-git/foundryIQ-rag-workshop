@@ -23,7 +23,7 @@ knowledge_source_name = os.environ["KNOWLEDGE_SOURCE_NAME"]
 knowledge_base_name = os.environ["KNOWLEDGE_BASE_NAME"]
 knowledge_base_description = "This knowledge base handles questions directed at IT service desk knowledge sources."
 retrieval_instructions = f"Use the {knowledge_source_name} knowledge source for queries related to the IT service desk"
-answer_instructions = "Answer in a concise sentences, user friendly manner"
+answer_instructions = "Answer in a clear and concise manner. Incase of conflicting information, provide the justification for your answer and inform the user about the conflict."
     
 index_client = SearchIndexClient(endpoint = search_endpoint, credential = DefaultAzureCredential())
 

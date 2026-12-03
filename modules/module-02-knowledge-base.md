@@ -8,7 +8,7 @@ Create a knowledge base that references your IT help desk knowledge source, conf
 
 ## Before You Start
 
-Complete Module 1 and verify that the generated index contains your articles. Keep the virtual environment active and the environment variables loaded.
+Complete Module 1 and verify that the generated index contains your articles. Stay in `src` in the same terminal, with the virtual environment active and the environment variables loaded.
 
 ## 1. Align The Source Reference
 
@@ -40,10 +40,10 @@ The script builds model parameters from `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_C
 
 ## 3. Create The Knowledge Base
 
-From the repository root, run:
+From `src`, run:
 
 ```powershell
-python .\create-kb.py
+python create-kb.py
 ```
 
 Expected confirmation:

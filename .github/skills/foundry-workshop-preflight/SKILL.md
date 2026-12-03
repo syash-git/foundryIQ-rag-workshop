@@ -28,7 +28,7 @@ not commands that implicitly obtain storage keys.
 
 | Required resource | Workshop-specific checks |
 |---|---|
-| Azure AI Search | Basic tier or higher; managed identity enabled; region/feature and semantic-ranker support for agentic retrieval |
+| Azure AI Search | Basic tier or higher; system-assigned managed identity enabled for blob access; region/feature and semantic-ranker support for agentic retrieval |
 | Storage account and blob container | Successfully provisioned account and an existing container; flag anonymous container access |
 | Foundry account and project | Project type `Microsoft.CognitiveServices/accounts/projects`, not hub/workspace; project managed identity enabled |
 | Chat deployment | Successfully provisioned; compatible with Search planning/answer synthesis and Foundry agents |
@@ -54,16 +54,19 @@ equivalent custom roles, conditions and visible denies.
 | Participant | Foundry User (formerly Azure AI User): agent/model access | Applicable project/resource and model scope |
 | Participant | Foundry Project Manager: project connection management | Foundry project |
 | Search model-calling managed identity | Cognitive Services OpenAI User | Parent resource hosting each model |
+| Search system-assigned managed identity | Storage Blob Data Reader | Storage account or target blob container |
 | Foundry project connection identity | Search Index Data Reader | Search service |
 
-The scripts currently use an account-key storage connection. Explicit
-`allowSharedKeyAccess=false` conflicts with that workflow. Do not require storage
-data-reader RBAC or retrieve keys to verify it. Key validity remains untested.
-Only if the user selects managed-identity storage access, verify Storage Blob
-Data Reader for the selected Search identity on storage.
+The blob script uses `AZURE_STORAGE_RESOURCE_ID` to build a keyless
+`ResourceId=<storage-account-resource-id>/;` connection. Always verify Storage
+Blob Data Reader (or equivalent blob-read capability) for the Search
+system-assigned identity on storage or the target container. Inspect storage
+networking for Search access. Disabled shared-key access is compatible with this
+workflow; do not require list-keys permission or retrieve storage keys.
 
-The agent script currently uses the chat model ID as its deployment name. Warn
-if the discovered alias differs; this is script compatibility, not resource absence.
+The agent script uses `AZURE_OPENAI_CHAT_DEPLOYMENT` as its deployment name;
+Search also needs the underlying `AZURE_OPENAI_CHAT_MODEL` ID. A deployment
+alias differing from its model ID is valid.
 
 ## Result
 

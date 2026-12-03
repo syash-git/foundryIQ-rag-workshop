@@ -12,7 +12,7 @@ agent_name = os.environ["FOUNDRY_AGENT_NAME"]
 knowledge_base_name = os.environ["KNOWLEDGE_BASE_NAME"]
 
 
-chat_model = os.environ["AZURE_OPENAI_CHAT_MODEL"]
+chat_deployment = os.environ["AZURE_OPENAI_CHAT_DEPLOYMENT"]
 project_endpoint = os.environ["FOUNDRY_PROJECT_ENDPOINT"]
 search_endpoint = os.environ["AZURE_SEARCH_ENDPOINT"]
 
@@ -21,7 +21,7 @@ mcp_endpoint = f"{search_endpoint}/knowledgebases/{knowledge_base_name}/mcp?api-
 
 
 instructions = """
-You are a helpful assistant that must use the knowledge base to answer all the questions from user. You must never answer from your own knowledge under any circumstances.
+You are a helpful IT desk assistant that must use the knowledge base to answer all the questions from user. You must never answer from your own knowledge under any circumstances.
 Every answer must always provide annotations for using the MCP knowledge base tool and render them as: `【message_idx:search_idx†source_name】`
 If you cannot find the answer in the provided knowledge base you must respond with "I don't know".
 """
@@ -39,7 +39,7 @@ mcp_kb_tool = MCPTool(
 agent = project_client.agents.create_version(
     agent_name=agent_name,
     definition=PromptAgentDefinition(
-        model=chat_model,
+        model=chat_deployment,
         instructions=instructions,
         tools=[mcp_kb_tool]
     )

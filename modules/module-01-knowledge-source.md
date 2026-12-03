@@ -10,13 +10,23 @@ Create a reusable Foundry IQ knowledge source that ingests IT help desk articles
 
 Complete the [README setup](../README.md#setup), load the environment variables, and upload approved IT articles to your configured blob container. The script does not create a storage account, container, model deployment, or Search service.
 
+From the repository root, run:
+
+```powershell
+cd src
+```
+
+Stay in this directory and use the same terminal for all modules.
+
 ## 1. Inspect The Blob Connection
 
-Open [cerate-ks-blob-storage.py](../cerate-ks-blob-storage.py). Its central configuration is:
+Open [create-ks-blob-storage.py](../src/create-ks-blob-storage.py). It reads
+`storage_resource_id = os.environ["AZURE_STORAGE_RESOURCE_ID"]`. Its central
+configuration is:
 
 ```python
 azure_blob_parameters = AzureBlobKnowledgeSourceParameters(
-    connection_string=blob_connection_string,
+    connection_string=f"ResourceId={storage_resource_id.rstrip('/')}/;",
     container_name=blob_container_name,
     ingestion_parameters=KnowledgeSourceIngestionParameters(
         embedding_model=KnowledgeSourceAzureOpenAIVectorizer(
@@ -34,7 +44,7 @@ azure_blob_parameters = AzureBlobKnowledgeSourceParameters(
 
 | Setting | Purpose |
 | --- | --- |
-| `connection_string` | Selects the storage account and authorizes the service's blob access. It comes from `AZURE_STORAGE_CONNECTION_STRING`. |
+| `connection_string` | Uses `ResourceId=<storage-account-resource-id>/;`, built from `AZURE_STORAGE_RESOURCE_ID`. Selects the account; the Search system-assigned managed identity authorizes blob reads. No account key is supplied. |
 | `container_name` | Selects the existing container through `AZURE_STORAGE_CONTAINER_NAME`. |
 | `embedding_model` | Configures the Azure OpenAI deployment that turns content into vectors for similarity search. |
 | `content_extraction_mode` | Uses minimal extraction rather than explicitly configuring Content Understanding-based standard extraction. |
@@ -42,7 +52,11 @@ azure_blob_parameters = AzureBlobKnowledgeSourceParameters(
 
 The script does not restrict ingestion to a folder. Use a dedicated container containing only workshop-approved documents.
 
-The Search client authenticates with `DefaultAzureCredential`. The storage connection string and the Search service's model-calling identity are separate from that local authentication.
+The Search client authenticates with your local `DefaultAzureCredential`.
+Search uses its system-assigned managed identity to read storage and its
+configured model-calling identity to invoke embeddings. Service permissions are
+separate from your local authentication. Set `AZURE_STORAGE_RESOURCE_ID` to the
+storage account ARM ID only, without the `ResourceId=` prefix or a connection key.
 
 ## 2. Confirm The Knowledge Source Name
 
@@ -52,10 +66,10 @@ Module 2 reads the same variable to attach this source. In a shared service, agr
 
 ## 3. Create The Source
 
-From the repository root, run:
+From `src`, run:
 
 ```powershell
-python .\cerate-ks-blob-storage.py
+python create-ks-blob-storage.py
 ```
 
 Expected confirmation:
@@ -66,15 +80,19 @@ Knowledge source '<KNOWLEDGE_SOURCE_NAME>' created or updated successfully.
 
 This confirms the definition was accepted, not that every document has finished ingesting. Re-running targets the same source and may update its configuration.
 
+To connect to other data sources, see [supported knowledge sources](https://learn.microsoft.com/en-us/azure/search/agentic-knowledge-source-overview#supported-knowledge-sources).
+
 ## 4. Verify Ingestion
 
 1. Open the [Azure portal](https://portal.azure.com/) and select the Search service matching `AZURE_SEARCH_ENDPOINT`.
 2. Locate the knowledge source under the service's knowledge/agentic retrieval area, where available, and confirm the source name and container. Portal labels vary by release.
 3. Open **Indexers** under **Search management**. Find the generated indexer associated with this source and inspect its execution history for completed ingestion and errors.
 4. Open the associated index under **Indexes**, then use **Search explorer** with a simple `*` search. Confirm that indexed content comes from one of your IT articles.
-5. If ingestion is empty or failed, check the container contents, supported document format, storage credential, Search identity's embedding-model permissions, and networking before continuing.
+5. If ingestion is empty or failed, check the resource ID, container name and contents, supported document format, Search identity's Storage Blob Data Reader and embedding-model permissions, and networking before continuing.
 
-Do not display connection strings in screenshots or paste full source definitions into shared logs. Avoid editing generated ingestion objects directly.
+The resource-ID connection contains no storage key. Do not paste credentials or
+full source definitions into shared logs. Avoid editing generated ingestion
+objects directly.
 
 ## Checkpoint
 
