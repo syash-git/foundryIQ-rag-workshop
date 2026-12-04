@@ -12,4 +12,8 @@ The [IT Desk chat app](../src/rag_webapp.py) uses Streamlit for the UI and the e
 
 Open `http://localhost:8501`. Each browser session keeps its own chat history and Foundry conversation across turns. Reloading the page starts a new chat. The UI runs locally; messages are sent to your Foundry agent. Request errors are displayed in the app.
 
+In GitHub Codespaces, use `python -m streamlit run rag_webapp.py --server.address 0.0.0.0`
+instead, then open port **8501** from the **Ports** tab. Keep the port visibility
+**Private** because the app has no built-in authentication.
+
 [Previous: RAG Agent](module-03-rag-agent.md) | [Workshop overview](../README.md)

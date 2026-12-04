@@ -47,6 +47,40 @@ UNKNOWN rather than assuming access.
 
 ## Setup
 
+### GitHub Codespaces
+
+On GitHub, select **Code > Codespaces > Create codespace on main** (or your
+chosen branch). The [dev container](.devcontainer/devcontainer.json) installs
+Python 3.11, Azure CLI, the Python extensions, and the workshop dependencies
+in `.venv`. Wait for container setup to finish. New terminals use this virtual
+environment automatically.
+
+In the Codespaces Bash terminal, sign in and load your workshop configuration:
+
+```bash
+az login --use-device-code
+az account set --subscription "<subscription-id>"
+source scripts/setup_env.sh --resource-group "<resource-group-name>"
+cd src
+```
+
+Follow the modules in order from this terminal. For Module 4, run:
+
+```bash
+python -m streamlit run rag_webapp.py --server.address 0.0.0.0
+```
+
+Open port **8501** from the Codespaces **Ports** tab. Keep its visibility
+**Private**; the chat app has no built-in authentication. Stop the app with
+Ctrl+C. In each new terminal, repeat the environment-loading command from the
+repository root before entering `src`.
+
+The container does not provision Azure resources, sign you in, or create `.env`
+automatically. The Azure permissions and networking prerequisites above still
+apply; private endpoints must be reachable from the Codespace.
+
+### Local Setup
+
 Clone the repository first, then run the remaining steps from the repository root in PowerShell. No Azure resources are provisioned by these setup commands.
 
 ### 1. Clone The Repository
