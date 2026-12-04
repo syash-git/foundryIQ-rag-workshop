@@ -47,9 +47,16 @@ UNKNOWN rather than assuming access.
 
 ## Setup
 
-Run the following from the repository root in PowerShell. No Azure resources are provisioned by these setup commands.
+Clone the repository first, then run the remaining steps from the repository root in PowerShell. No Azure resources are provisioned by these setup commands.
 
-### 1. Create A Virtual Environment
+### 1. Clone The Repository
+
+```powershell
+git clone https://github.com/syash-git/foundryIQ-rag-workshop.git
+cd foundryIQ-rag-workshop
+```
+
+### 2. Create A Virtual Environment
 
 ```powershell
 python --version
@@ -63,13 +70,13 @@ If activation is blocked by your organization's execution policy, use `.\.venv\S
 
 The repository includes a preview Search SDK dependency. Keep the workshop package versions initially; examples in newer service documentation may use different API contracts.
 
-### 2. Sign In To Azure
+### 3. Sign In To Azure
 
 ```powershell
 az login
 ```
 
-### 3. Create And Load Environment Variables
+### 4. Create And Load Environment Variables
 
 Check the container name, model deployments, and component names in
 [env.example](env.example). Then run from the repository root in your activated
@@ -97,7 +104,7 @@ Continue after you see:
 Workshop environment loaded into the current terminal.
 ```
 
-### 4. Start The Modules
+### 5. Start The Modules
 
 In the same terminal, enter [src](src) once:
 
@@ -107,7 +114,7 @@ cd src
 
 Run the modules in order from this directory. The environment stays loaded.
 If you open a new terminal, reactivate the virtual environment and repeat
-Step 3 from the repository root before entering `src`.
+Step 4 from the repository root before entering `src`.
 
 ## Workshop Modules
 
