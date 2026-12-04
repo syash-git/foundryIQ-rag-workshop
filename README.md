@@ -76,12 +76,10 @@ Check the container name, model deployments, and component names in
 virtual environment:
 
 ```powershell
-# Windows / PowerShell: generate and load into this terminal
 .\scripts\setup_env.ps1 --resource-group "<resource-group-name>"
 ```
 
 ```bash
-# Linux / Bash or Zsh: source so variables remain in this terminal
 source scripts/setup_env.sh --resource-group "<resource-group-name>"
 ```
 

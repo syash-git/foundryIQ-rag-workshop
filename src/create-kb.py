@@ -38,7 +38,7 @@ knowledge_base = KnowledgeBase(
     description = knowledge_base_description,
     retrieval_instructions = retrieval_instructions,
     answer_instructions = answer_instructions,
-    output_mode = KnowledgeRetrievalOutputMode.ANSWER_SYNTHESIS,
+    output_mode = KnowledgeRetrievalOutputMode.EXTRACTIVE_DATA,
     knowledge_sources = [
         KnowledgeSourceReference(name = knowledge_source_name),
     ],
