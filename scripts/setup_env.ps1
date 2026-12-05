@@ -1,14 +1,16 @@
-# Run in the workshop virtual environment after az login.
+# Run after az login; uv selects the workshop environment.
 if ($args -contains '--run') {
     throw 'Use create_env.py directly for --run; this wrapper loads the current terminal.'
 }
 
-& python (Join-Path $PSScriptRoot 'create_env.py') @args
+$projectRoot = Split-Path $PSScriptRoot -Parent
+Get-Command uv -ErrorAction Stop | Out-Null
+& uv run --locked --project $projectRoot python (Join-Path $PSScriptRoot 'create_env.py') @args
 if ($LASTEXITCODE -ne 0) {
     throw 'Environment generation failed; no variables were loaded.'
 }
 
-$json = & python (Join-Path $PSScriptRoot 'load_env.py') --format json
+$json = & uv run --locked --project $projectRoot python (Join-Path $PSScriptRoot 'load_env.py') --format json
 if ($LASTEXITCODE -ne 0) {
     throw 'Environment parsing failed; no variables were loaded.'
 }

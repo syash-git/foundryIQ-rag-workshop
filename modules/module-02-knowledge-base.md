@@ -8,7 +8,7 @@ Create a knowledge base that references your IT help desk knowledge source, conf
 
 ## Before You Start
 
-Complete Module 1 and verify that the generated index contains your articles. Stay in `src` in the same terminal, with the virtual environment active and the environment variables loaded.
+Complete Module 1 and verify that the generated index contains your articles. Stay in `src` in the same terminal, with environment variables loaded. uv selects the project environment without activation.
 
 ## 1. Align The Source Reference
 
@@ -43,7 +43,7 @@ The script builds model parameters from `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_C
 From `src`, run:
 
 ```powershell
-python create-kb.py
+uv run --locked python create-kb.py
 ```
 
 Expected confirmation:

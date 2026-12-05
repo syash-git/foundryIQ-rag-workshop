@@ -4,7 +4,8 @@ Build a retrieval-augmented generation (RAG) application for an IT help desk usi
 
 ## Prerequisites
 
-- Python 3.11, 3.12, or 3.13, Azure CLI, and an editor such as VS Code.
+- [uv](https://docs.astral.sh/uv/getting-started/installation/), Azure CLI, and an
+  editor such as VS Code. uv manages Python 3.11.9 using `.python-version`.
 - An Azure subscription and permission to use the workshop resources. Ask your administrator to provision resources and assign roles before the session if necessary.
 - An Azure AI Search service in a region and tier supporting the agentic retrieval features used by the installed SDK, with semantic ranker enabled where required.
 - A storage account and a blob container containing approved, non-sensitive IT help desk articles. Upload a few supported text documents or PDFs about topics such as password reset, VPN access, and software installation. Sample articles are not included in this repository.
@@ -47,47 +48,6 @@ UNKNOWN rather than assuming access.
 
 ## Setup
 
-### GitHub Codespaces
-
-On GitHub, select **Code > Codespaces > Create codespace on main** (or your
-chosen branch). The [dev container](.devcontainer/devcontainer.json) installs
-Python 3.13, Azure CLI, an SSH server for Codespaces connections, the Python
-extensions, and the workshop dependencies in `.venv`. Wait for container setup
-to finish. New terminals use this virtual environment automatically.
-
-If connection fails with "failed to start SSH server", ensure your branch includes
-the SSH-server feature in the dev container configuration, then rebuild the
-container or create a new Codespace from the updated branch.
-
-The Python image uses the maintained `3-` image series. Older `1-` images can
-fail during feature installation with a Yarn repository signing-key error
-(`NO_PUBKEY 62D54FD4003F6525`). After updating the configuration, rebuild the
-container or create a new Codespace; restarting alone does not rebuild it.
-
-In the Codespaces Bash terminal, sign in and load your workshop configuration:
-
-```bash
-az login --use-device-code
-az account set --subscription "<subscription-id>"
-source scripts/setup_env.sh --resource-group "<resource-group-name>"
-cd src
-```
-
-Follow the modules in order from this terminal. For Module 4, run:
-
-```bash
-python -m streamlit run rag_webapp.py --server.address 0.0.0.0
-```
-
-Open port **8501** from the Codespaces **Ports** tab. Keep its visibility
-**Private**; the chat app has no built-in authentication. Stop the app with
-Ctrl+C. In each new terminal, repeat the environment-loading command from the
-repository root before entering `src`.
-
-The container does not provision Azure resources, sign you in, or create `.env`
-automatically. The Azure permissions and networking prerequisites above still
-apply; private endpoints must be reachable from the Codespace.
-
 ### Local Setup
 
 Clone the repository first, then run the remaining steps from the repository root in PowerShell. No Azure resources are provisioned by these setup commands.
@@ -99,19 +59,26 @@ git clone https://github.com/syash-git/foundryIQ-rag-workshop.git
 cd foundryIQ-rag-workshop
 ```
 
-### 2. Create A Virtual Environment
+### 2. Sync Python And Dependencies
 
 ```powershell
-python --version
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+uv --version
+uv sync --locked
+uv run --locked python --version
 ```
 
-If activation is blocked by your organization's execution policy, use `.\.venv\Scripts\python.exe` instead of `python` while at the repository root, or `..\.venv\Scripts\python.exe` while in `src`. Do not bypass an organization-managed policy. On macOS or Linux, activation is `source .venv/bin/activate`.
+Install uv using the linked instructions if it is not available. The same
+commands work in Bash on macOS and Linux. uv downloads the pinned Python when
+needed and creates `.venv`; do not activate it or install packages separately
+with pip. Follow your organization's software-installation policy.
 
-The repository includes a preview Search SDK dependency. Keep the workshop package versions initially; examples in newer service documentation may use different API contracts.
+Dependencies are declared in [pyproject.toml](pyproject.toml).
+[uv.lock](uv.lock) records the resolved versions.
+
+Commit both files when updating dependencies with `uv add` or `uv lock`.
+`--locked` prevents workshop runs from silently changing the lockfile. The
+repository includes a preview Search SDK dependency; examples in newer service
+documentation may use different API contracts.
 
 ### 3. Sign In To Azure
 
@@ -122,8 +89,7 @@ az login
 ### 4. Create And Load Environment Variables
 
 Check the container name, model deployments, and component names in
-[env.example](env.example). Then run from the repository root in your activated
-virtual environment:
+[env.example](env.example). Then run from the repository root:
 
 ```powershell
 .\scripts\setup_env.ps1 --resource-group "<resource-group-name>"
@@ -135,7 +101,8 @@ source scripts/setup_env.sh --resource-group "<resource-group-name>"
 
 The scripts discover your Azure resources, create `.env` from the template, and
 load all variables into this terminal. Select a Foundry project if prompted.
-No Azure resources are changed or storage keys retrieved.
+No Azure resources are changed or storage keys retrieved. The wrappers use
+`uv run --locked` for Python while loading variables into the current shell.
 
 **Each run overwrites `.env`: custom values reset to template defaults.**
 To change container, deployment, or component names, edit the template and
@@ -156,8 +123,8 @@ cd src
 ```
 
 Run the modules in order from this directory. The environment stays loaded.
-If you open a new terminal, reactivate the virtual environment and repeat
-Step 4 from the repository root before entering `src`.
+If you open a new terminal, repeat Step 4 from the repository root before
+entering `src`. uv finds the parent project automatically from `src`.
 
 ## Workshop Modules
 

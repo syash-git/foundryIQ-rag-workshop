@@ -1,6 +1,8 @@
 {
   "name": "Foundry IQ Workshop",
-  "image": "mcr.microsoft.com/devcontainers/python:3-3.13-bookworm",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
   "features": {
     "ghcr.io/devcontainers/features/azure-cli:1": {},
     "ghcr.io/devcontainers/features/sshd:1": {
@@ -8,11 +10,7 @@
     }
   },
   "remoteUser": "vscode",
-  "remoteEnv": {
-    "VIRTUAL_ENV": "${containerWorkspaceFolder}/.venv",
-    "PATH": "${containerWorkspaceFolder}/.venv/bin:${containerEnv:PATH}"
-  },
-  "postCreateCommand": "python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt",
+  "postCreateCommand": "uv sync --locked",
   "forwardPorts": [8501],
   "portsAttributes": {
     "8501": {

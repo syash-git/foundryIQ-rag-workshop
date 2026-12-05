@@ -8,7 +8,7 @@ Connect your Foundry project to the IT help desk knowledge base, then create an 
 
 ## Before You Start
 
-Continue in `src` in the same terminal after Modules 1 and 2, with your virtual environment active and environment variables already loaded.
+Continue in `src` in the same terminal after Modules 1 and 2, with environment variables already loaded. uv selects the project environment without activation.
 
 ## 1. Create The Project Connection
 
@@ -20,7 +20,7 @@ modules; no script edits are needed.
 **Run it before creating the agent**, from `src` in the same terminal:
 
 ```powershell
-python create-project-connection.py
+uv run --locked python create-project-connection.py
 ```
 
 Expected output:
@@ -36,7 +36,7 @@ connection from Step 1 and your configured chat deployment. No script edits
 are needed. From `src`, run:
 
 ```powershell
-python create-agent.py
+uv run --locked python create-agent.py
 ```
 
 The output includes the configured agent name:

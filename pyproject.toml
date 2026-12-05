@@ -1,0 +1,15 @@
+[project]
+name = "foundryiq"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "azure-ai-projects>=2.3.0",
+    "azure-identity==1.27.0",
+    "azure-search-documents==12.1.0b2",
+    "requests>=2.27,<3",
+    "streamlit>=1.32",
+]
+
+[[tool.uv.index]]
+url = "https://packagefeedproxy.microsoft.io/pypi/simple/"
+default = true

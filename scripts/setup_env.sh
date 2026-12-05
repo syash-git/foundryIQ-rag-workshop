@@ -1,4 +1,4 @@
-# Source this file in Bash or Zsh after activating the virtual environment.
+# Source this file in Bash or Zsh after az login; uv selects the workshop environment.
 if [ -n "${BASH_VERSION:-}" ]; then
     if [ "${BASH_SOURCE[0]}" = "$0" ]; then
         printf '%s\n' 'Use: source scripts/setup_env.sh --resource-group <name>' >&2
@@ -13,7 +13,7 @@ elif [ "${ZSH_EVAL_CONTEXT##*:}" != file ]; then
 fi
 
 _foundry_setup_env() {
-    local script_dir python_command exports argument
+    local script_dir project_root exports argument
     if [ -n "${BASH_VERSION:-}" ]; then
         script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)" || return 1
     else
@@ -25,13 +25,9 @@ _foundry_setup_env() {
             return 1
         fi
     done
-    if command -v python >/dev/null 2>&1; then
-        python_command=python
-    else
-        python_command=python3
-    fi
-    "$python_command" "$script_dir/create_env.py" "$@" || return 1
-    exports="$("$python_command" "$script_dir/load_env.py" --format shell)" || return 1
+    project_root="$(dirname -- "$script_dir")"
+    uv run --locked --project "$project_root" python "$script_dir/create_env.py" "$@" || return 1
+    exports="$(uv run --locked --project "$project_root" python "$script_dir/load_env.py" --format shell)" || return 1
     eval "$exports" || return 1
     printf '%s\n' 'Workshop environment loaded into the current terminal.'
 }

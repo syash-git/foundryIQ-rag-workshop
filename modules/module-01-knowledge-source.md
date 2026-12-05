@@ -69,7 +69,7 @@ Module 2 reads the same variable to attach this source. In a shared service, agr
 From `src`, run:
 
 ```powershell
-python create-ks-blob-storage.py
+uv run --locked python create-ks-blob-storage.py
 ```
 
 Expected confirmation:
