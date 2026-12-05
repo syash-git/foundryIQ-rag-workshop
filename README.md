@@ -51,9 +51,13 @@ UNKNOWN rather than assuming access.
 
 On GitHub, select **Code > Codespaces > Create codespace on main** (or your
 chosen branch). The [dev container](.devcontainer/devcontainer.json) installs
-Python 3.11, Azure CLI, the Python extensions, and the workshop dependencies
+Python 3.11, Azure CLI, an SSH server for Codespaces connections, the Python extensions, and the workshop dependencies
 in `.venv`. Wait for container setup to finish. New terminals use this virtual
 environment automatically.
+
+If connection fails with "failed to start SSH server", ensure your branch includes
+the SSH-server feature in the dev container configuration, then rebuild the
+container or create a new Codespace from the updated branch.
 
 In the Codespaces Bash terminal, sign in and load your workshop configuration:
 
