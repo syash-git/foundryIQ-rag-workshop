@@ -50,7 +50,7 @@ UNKNOWN rather than assuming access.
 
 ### Local Setup
 
-Clone the repository first, then run the remaining steps from the repository root in PowerShell. No Azure resources are provisioned by these setup commands.
+Clone the repository first, then run the remaining steps from the repository root. No Azure resources are provisioned by these setup commands.
 
 ### 1. Clone The Repository
 
@@ -64,13 +64,34 @@ cd foundryIQ-rag-workshop
 ```powershell
 uv --version
 uv sync --locked
-uv run --locked python --version
 ```
 
 Install uv using the linked instructions if it is not available. The same
 commands work in Bash on macOS and Linux. uv downloads the pinned Python when
-needed and creates `.venv`; do not activate it or install packages separately
-with pip. Follow your organization's software-installation policy.
+needed, creates `.venv`, and installs the dependencies. Follow your
+organization's software-installation policy.
+
+Activate the environment in your terminal so that `python` uses the installed
+packages. From the repository root, use the command for your shell:
+
+**Bash or Zsh (Linux/macOS):**
+
+```bash
+source .venv/bin/activate
+```
+
+**PowerShell (Windows):**
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+For PowerShell on Linux/macOS, use `. .venv/bin/Activate.ps1` instead. Verify
+the active Python with `python --version`. Activation lasts only for the current
+terminal; repeat it when opening a new one. Run `deactivate` when finished.
+The module commands also work without activation because `uv run --locked`
+selects the project environment automatically. Do not install packages
+separately with pip.
 
 Dependencies are declared in [pyproject.toml](pyproject.toml).
 [uv.lock](uv.lock) records the resolved versions.
@@ -99,6 +120,9 @@ Check the container name, model deployments, and component names in
 source scripts/setup_env.sh --resource-group "<resource-group-name>"
 ```
 
+Shell scripts must use LF line endings, not Windows CRLF. The repository's
+`.gitattributes` enforces LF on Git checkout; preserve LF when editing them.
+
 The scripts discover your Azure resources, create `.env` from the template, and
 load all variables into this terminal. Select a Foundry project if prompted.
 No Azure resources are changed or storage keys retrieved. The wrappers use
@@ -123,8 +147,9 @@ cd src
 ```
 
 Run the modules in order from this directory. The environment stays loaded.
-If you open a new terminal, repeat Step 4 from the repository root before
-entering `src`. uv finds the parent project automatically from `src`.
+If you open a new terminal, activate `.venv` and repeat Step 4 from the
+repository root before entering `src`. uv finds the parent project automatically
+from `src`.
 
 ## Workshop Modules
 
